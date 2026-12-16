@@ -33,14 +33,14 @@ def submit_quiz():
     if "answer" not in data:
         return jsonify({
             "error": "Field answer wajib diisi"
-        }), 422
+        }), 400
 
     answer = str(data["answer"]).strip()
 
     if not answer:
         return jsonify({
             "error": "Jawaban tidak boleh kosong"
-        }), 422
+        }), 400
 
     return jsonify({
         "message": "Jawaban berhasil diterima",
